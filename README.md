@@ -14,10 +14,10 @@ Install the following tools so every language can run:
 
 ## Project layout
 
-- `python/*_sort.py` — Python benchmark scripts
-- `javascript/*Sort.js` — JavaScript benchmark scripts
-- `cpp/*.cpp` + `cpp/main.cpp` — C++ benchmark executable source
-- `java/*.java` — Java benchmark sources
+- `python/benchmark.py` — Python benchmark (all algorithms in one file)
+- `javascript/benchmark.js` — JavaScript benchmark (all algorithms in one file)
+- `cpp/main.cpp` — C++ benchmark (all algorithms in one file)
+- `java/SortingBenchmark.java` — Java benchmark (all algorithms in one file)
 - `main.py` — orchestrates all benchmarks
 
 ## Build steps for languages that require compilation
@@ -41,9 +41,7 @@ gcc -std=c11 -O2 c/main.c -o c/main
 From the repository root:
 
 ```bash
-g++ -std=c++17 -O2 \
-  cpp/main.cpp cpp/bubble_sort.cpp cpp/quick_sort.cpp cpp/merge_sort.cpp cpp/heap_sort.cpp cpp/radix_sort.cpp \
-  -o cpp/main
+g++ -std=c++17 -O2 cpp/main.cpp -o cpp/main
 ```
 
 ### Compile Java
@@ -51,10 +49,10 @@ g++ -std=c++17 -O2 \
 From the repository root:
 
 ```bash
-javac java/*.java
+javac java/SortingBenchmark.java
 ```
 
-This produces `java/SortingBenchmark.class` and other `.class` files under `java/`.
+This produces `java/SortingBenchmark.class` under `java/`.
 
 ## Run everything with one command
 
@@ -66,8 +64,8 @@ python3 main.py
 
 `main.py` will:
 
-1. Run all Python scripts in `python/`
-2. Run all JavaScript scripts in `javascript/`
+1. Run `python/benchmark.py`
+2. Run `javascript/benchmark.js`
 3. Run C benchmark **only if** `c/main` exists
 4. Run C++ benchmark **only if** `cpp/main` exists
 5. Run Java benchmark **only if** `java/SortingBenchmark.class` exists
