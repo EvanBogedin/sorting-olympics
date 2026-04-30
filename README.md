@@ -41,9 +41,7 @@ gcc -std=c11 -O2 c/main.c -o c/main
 From the repository root:
 
 ```bash
-g++ -std=c++17 -O2 \
-  cpp/main.cpp cpp/bubble_sort.cpp cpp/quick_sort.cpp cpp/merge_sort.cpp cpp/heap_sort.cpp cpp/radix_sort.cpp \
-  -o cpp/main
+g++ -std=c++17 -O2 cpp/main.cpp -o cpp/main
 ```
 
 ### Compile Java
@@ -51,10 +49,10 @@ g++ -std=c++17 -O2 \
 From the repository root:
 
 ```bash
-javac java/*.java
+javac java/SortingBenchmark.java
 ```
 
-This produces `java/SortingBenchmark.class` and other `.class` files under `java/`.
+This produces `java/SortingBenchmark.class` under `java/`.
 
 ## Run everything with one command
 
