@@ -8,14 +8,14 @@ REPO_ROOT = Path(__file__).resolve().parent
 
 
 def discover_python_commands(root: Path) -> list[list[str]]:
-    scripts = sorted(root.glob("python/*_sort.py"))
-    return [["python3", str(script)] for script in scripts]
+    benchmark = root / "python" / "benchmark.py"
+    return [["python3", str(benchmark)]] if benchmark.exists() else []
 
 
 def discover_node_commands(root: Path) -> list[list[str]]:
     js_dir = root / "javascript"
-    scripts = sorted(js_dir.glob("*Sort.js"))
-    return [["node", str(script)] for script in scripts]
+    benchmark = js_dir / "benchmark.js"
+    return [["node", str(benchmark)]] if benchmark.exists() else []
 
 
 def discover_c_command(root: Path) -> list[str] | None:
