@@ -8,6 +8,7 @@ Install the following tools so every language can run:
 
 - Python 3 (`python3`)
 - Node.js (`node`)
+- C compiler (`gcc` recommended)
 - C++ compiler (`g++` recommended)
 - Java JDK (`javac` and `java`)
 
@@ -23,8 +24,17 @@ Install the following tools so every language can run:
 
 `main.py` only runs C++ and Java if these compiled artifacts exist:
 
+- `c/main` (C executable)
 - `cpp/main` (C++ executable)
 - `java/SortingBenchmark.class` (Java class file)
+
+### Compile C
+
+From the repository root:
+
+```bash
+gcc -std=c11 -O2 c/main.c -o c/main
+```
 
 ### Compile C++
 
@@ -58,7 +68,8 @@ python3 main.py
 
 1. Run all Python scripts in `python/`
 2. Run all JavaScript scripts in `javascript/`
-3. Run C++ benchmark **only if** `cpp/main` exists
-4. Run Java benchmark **only if** `java/SortingBenchmark.class` exists
+3. Run C benchmark **only if** `c/main` exists
+4. Run C++ benchmark **only if** `cpp/main` exists
+5. Run Java benchmark **only if** `java/SortingBenchmark.class` exists
 
-If C++/Java are not compiled, `main.py` prints a skip message for those steps.
+If C/C++/Java are not compiled, `main.py` prints a skip message for those steps.
