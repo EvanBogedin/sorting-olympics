@@ -1,0 +1,48 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+public final class SortingBenchmark {
+    private SortingBenchmark() {
+    }
+
+    @FunctionalInterface
+    private interface InPlaceSorter {
+        void sort(List<Integer> values);
+    }
+
+    @FunctionalInterface
+    private interface ReturningSorter {
+        List<Integer> sort(List<Integer> values);
+    }
+
+    public static void main(String[] args) {
+        List<Integer> data = Arrays.asList(170, 45, 75, 90, 802, 24, 2, 66, 11, 42, 7, 39, 58, 13, 5, 101);
+
+        benchmarkInPlace("Bubble Sort", BubbleSort::bubbleSort, data);
+        benchmarkReturning("Quick Sort", QuickSort::quickSort, data);
+        benchmarkReturning("Merge Sort", MergeSort::mergeSort, data);
+        benchmarkInPlace("Heap Sort", HeapSort::heapSort, data);
+        benchmarkInPlace("Radix Sort", RadixSort::radixSort, data);
+    }
+
+    private static void benchmarkInPlace(String name, InPlaceSorter sorter, List<Integer> source) {
+        List<Integer> input = new ArrayList<>(source);
+        long start = System.nanoTime();
+        sorter.sort(input);
+        long elapsed = System.nanoTime() - start;
+        System.out.printf("%s: %,d ns%n", name, elapsed);
+    }
+
+    private static void benchmarkReturning(String name, ReturningSorter sorter, List<Integer> source) {
+        List<Integer> input = new ArrayList<>(source);
+        long start = System.nanoTime();
+        List<Integer> output = sorter.sort(input);
+        long elapsed = System.nanoTime() - start;
+        System.out.printf("%s: %,d ns%n", name, elapsed);
+
+        if (output.isEmpty()) {
+            System.out.println("Output is empty.");
+        }
+    }
+}
