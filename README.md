@@ -14,8 +14,8 @@ Install the following tools so every language can run:
 
 ## Project layout
 
-- `python/*_sort.py` — Python benchmark scripts
-- `javascript/*Sort.js` — JavaScript benchmark scripts
+- `python/benchmark.py` — Python benchmark (all algorithms in one file)
+- `javascript/benchmark.js` — JavaScript benchmark (all algorithms in one file)
 - `cpp/*.cpp` + `cpp/main.cpp` — C++ benchmark executable source
 - `java/*.java` — Java benchmark sources
 - `main.py` — orchestrates all benchmarks
@@ -66,8 +66,8 @@ python3 main.py
 
 `main.py` will:
 
-1. Run all Python scripts in `python/`
-2. Run all JavaScript scripts in `javascript/`
+1. Run `python/benchmark.py`
+2. Run `javascript/benchmark.js`
 3. Run C benchmark **only if** `c/main` exists
 4. Run C++ benchmark **only if** `cpp/main` exists
 5. Run Java benchmark **only if** `java/SortingBenchmark.class` exists
