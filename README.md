@@ -16,8 +16,8 @@ Install the following tools so every language can run:
 
 - `python/benchmark.py` — Python benchmark (all algorithms in one file)
 - `javascript/benchmark.js` — JavaScript benchmark (all algorithms in one file)
-- `cpp/main.cpp` — C++ benchmark (all algorithms in one file)
-- `java/SortingBenchmark.java` — Java benchmark (all algorithms in one file)
+- `cpp/*.cpp` + `cpp/main.cpp` — C++ benchmark executable source
+- `java/*.java` — Java benchmark sources
 - `main.py` — orchestrates all benchmarks
 
 ## Build steps for languages that require compilation
