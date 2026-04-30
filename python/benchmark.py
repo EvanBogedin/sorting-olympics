@@ -13,13 +13,23 @@ from radix_sort import radix_sort
 
 Sorter = Callable[[list[int]], list[int]]
 
+LANGUAGE = "Python"
+COLOR_LANGUAGE = "\033[1;34m"
+COLOR_ALGORITHM = "\033[1;36m"
+COLOR_TIME = "\033[1;32m"
+COLOR_RESET = "\033[0m"
+
 
 def benchmark(name: str, sorter: Sorter, source: list[int]) -> None:
     input_data = source.copy()
     start = time.perf_counter_ns()
     sorter(input_data)
     elapsed = time.perf_counter_ns() - start
-    print(f"{name}: {elapsed:,} ns")
+    print(
+        f"{COLOR_LANGUAGE}{LANGUAGE}{COLOR_RESET} | "
+        f"{COLOR_ALGORITHM}{name}{COLOR_RESET}: "
+        f"{COLOR_TIME}{elapsed:,} ns{COLOR_RESET}"
+    )
 
 
 def main() -> None:

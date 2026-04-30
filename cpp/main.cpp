@@ -5,6 +5,12 @@
 
 #include "sorting_algorithms.h"
 
+constexpr const char* LANGUAGE = "C++";
+constexpr const char* COLOR_LANGUAGE = "\033[1;31m";
+constexpr const char* COLOR_ALGORITHM = "\033[1;36m";
+constexpr const char* COLOR_TIME = "\033[1;32m";
+constexpr const char* COLOR_RESET = "\033[0m";
+
 template <typename Sorter>
 void benchmark(const std::string& name, Sorter sorter, const std::vector<int>& source) {
     std::vector<int> input = source;
@@ -12,7 +18,8 @@ void benchmark(const std::string& name, Sorter sorter, const std::vector<int>& s
     [[maybe_unused]] auto output = sorter(input);
     const auto end = std::chrono::high_resolution_clock::now();
     const auto elapsed = std::chrono::duration_cast<std::chrono::nanoseconds>(end - start);
-    std::cout << name << ": " << elapsed.count() << " ns\n";
+    std::cout << COLOR_LANGUAGE << LANGUAGE << COLOR_RESET << " | " << COLOR_ALGORITHM << name << COLOR_RESET
+              << ": " << COLOR_TIME << elapsed.count() << " ns" << COLOR_RESET << "\n";
 }
 
 int main() {
