@@ -18,6 +18,13 @@ def discover_node_commands(root: Path) -> list[list[str]]:
     return [["node", str(script)] for script in scripts]
 
 
+def discover_c_command(root: Path) -> list[str] | None:
+    candidate = root / "c" / "main"
+    if candidate.exists() and candidate.is_file():
+        return [str(candidate)]
+    return None
+
+
 def discover_cpp_command(root: Path) -> list[str] | None:
     candidate = root / "cpp" / "main"
     if candidate.exists() and candidate.is_file():
@@ -46,6 +53,12 @@ def main() -> int:
 
     for cmd in discover_node_commands(REPO_ROOT):
         exit_codes.append(run_command(cmd))
+
+    c_cmd = discover_c_command(REPO_ROOT)
+    if c_cmd is None:
+        print("=== skipped: c/main not compiled ===")
+    else:
+        exit_codes.append(run_command(c_cmd))
 
     cpp_cmd = discover_cpp_command(REPO_ROOT)
     if cpp_cmd is None:
